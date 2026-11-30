@@ -1,6 +1,6 @@
 {
-   "chat.agent.enabled": false,
-   "chat.disableAIFeatures": true,
+   "chat.agent.enabled": true,
+   "chat.disableAIFeatures": false,
    "cmake.showConfigureWithDebuggerNotification": false,
    "cmake.copyCompileCommands": "${workspaceFolder}/compile_commands.json",
    "C_Cpp.intelliSenseEngine": "disabled",

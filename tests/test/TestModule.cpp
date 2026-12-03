@@ -36,7 +36,11 @@ SCENARIO("Framework initialization and shutdown, 10 times") {
          REQUIRE(module);
          REQUIRE(module->GetRuntime() == runtime);
          #if LANGULUS_FEATURE(MANAGED_REFLECTION)
-            REQUIRE(runtime->GetDependencyToken("SomeReflectedType1").IsValid());
+            const auto dependency = runtime->GetDependencyToken("SomeReflectedType1");
+            REQUIRE(dependency.IsValid());
+            REQUIRE(runtime->GetDependencyToken("SomeReflectedType2") == dependency);
+            REQUIRE_FALSE(runtime->GetDependencyToken("MissingReflectedType").IsValid());
+            REQUIRE_FALSE(runtime->GetDependency(MetaDataOf<Thing>()).IsValid());
             REQUIRE(runtime->GetModulesToken("TestModule").GetCount() == 1);
          #endif
 
@@ -55,9 +59,9 @@ SCENARIO("Framework initialization and shutdown, 10 times") {
             root.Update({});
             root.DumpHierarchy();
          }
-
-         REQUIRE(memoryState.Assert());
-         REQUIRE_FALSE(Allocator::CollectGarbage());
       }
+
+      REQUIRE(memoryState.Assert());
+      REQUIRE_FALSE(Allocator::CollectGarbage());
    }
 }

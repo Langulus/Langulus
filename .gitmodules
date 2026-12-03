@@ -83,3 +83,9 @@
 [submodule "mods/Mod-UMS"]
 	path = mods/Mod-UMS
 	url = https://github.com/Langulus/Mod-UMS.git
+[submodule "mods/Mod-OpenAL"]
+	path = mods/Mod-OpenAL
+	url = https://github.com/Langulus/Mod-OpenAL.git
+[submodule "mods/Mod-Art-Sound"]
+	path = mods/Mod-Art-Sound
+	url = https://github.com/Langulus/Mod-Art-Sound.git

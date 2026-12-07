@@ -16,6 +16,9 @@
 [submodule "framework/RTTI"]
 	path = framework/RTTI
 	url = https://github.com/Langulus/RTTI.git
+[submodule "framework/PORI"]
+	path = framework/PORI
+	url = https://github.com/Langulus/PORI.git
 [submodule "framework/SIMD"]
 	path = framework/SIMD
 	url = https://github.com/Langulus/SIMD.git

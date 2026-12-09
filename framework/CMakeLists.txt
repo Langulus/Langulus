@@ -8,6 +8,7 @@ langulus_init_git_submodule(CT)
 langulus_init_git_submodule(Logger)
 langulus_init_git_submodule(Percist)
 langulus_init_git_submodule(RTTI)
+langulus_init_git_submodule(PORI)
 
 if(LANGULUS_OPTION_MANAGED_MEMORY)
    langulus_init_git_submodule(Fractalloc)
@@ -22,7 +23,7 @@ langulus_init_git_submodule(Math)
 # Combine all submodules as one library                                         
 add_langulus_library(Langulus
    SOURCES  $<TARGET_OBJECTS:LangulusLogger>
-            $<TARGET_OBJECTS:LangulusRTTI>
+            $<TARGET_OBJECTS:LangulusPORI>
             $<TARGET_OBJECTS:LangulusFractalloc>
             $<TARGET_OBJECTS:LangulusPercist>
             $<TARGET_OBJECTS:LangulusAnnies>

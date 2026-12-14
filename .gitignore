@@ -10,3 +10,5 @@
 *.hint
 *.TMP
 compile_commands.json
+compilation_time.json
+consumption.txt

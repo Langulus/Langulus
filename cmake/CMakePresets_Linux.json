@@ -81,7 +81,8 @@
     {
       "name": "linux-clang-x64-release-safe-AVX-sanitize",
       "displayName": "clang x64 Release Safe AVX SanitizeAddress",
-      "inherits": [ "linux", "clang++-21", "x64", "release", "AVX", "sanitize-address" ]
+      "inherits": [ "linux", "clang++-21", "x64", "release", "AVX", "sanitize-address" ],
+      "cacheVariables": { "LANGULUS_OPTION_IPO": "OFF" }
     }
   ]
 }

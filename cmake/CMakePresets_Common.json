@@ -227,6 +227,7 @@
       "hidden": true,
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "LANGULUS_OPTION_IPO": "ON",
         "LANGULUS_OPTION_SAFE_MODE": "ON",
         "LANGULUS_OPTION_BENCHMARK": "OFF",
         "LANGULUS_OPTION_PROFILING": "ON",

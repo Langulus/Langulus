@@ -65,8 +65,15 @@ typically under `bin` and `lib`.
 Important top-level options:
 
 - `LANGULUS_OPTION_TESTING` - build tests. Disabled by default.
-- `LANGULUS_OPTION_SHARED_LIBRARIES` - build Langulus libraries as shared
-  libraries. Enabled by default.
+- `LANGULUS_OPTION_IPO` - enable IPO for Langulus libraries and their static
+  dependencies in Release and RelWithDebInfo builds. Disabled by default;
+  enabled by release presets except sanitizer presets.
+- `LANGULUS_OPTION_SHARED_LIBRARIES` - also build self-contained shared
+  libraries in addition to the static targets. Enabled by default. Static
+  targets have a `Static` suffix, for example `LangulusLoggerStatic`.
+  Avoid loading related shared bundles together: each contains its own
+  copies of its dependencies. Core and CT remain header-only; the testing
+  utility remains static because it supplies the executable entry point.
 - `LANGULUS_TOASTER_MODE` - exclude modules that require large graphics and
   desktop dependencies. Enabled by default.
   Disabling this requires X11 development packages on Linux and the Vulkan SDK

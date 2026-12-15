@@ -33,7 +33,8 @@
     {
       "name": "windows-clang-cl-x64-release-safe-AVX-sanitize",
       "displayName": "clang-cl x64 Release Safe AVX SanitizeAddress",
-      "inherits": [ "windows", "clang-cl", "x64", "release", "AVX", "sanitize-address" ]
+      "inherits": [ "windows", "clang-cl", "x64", "release", "AVX", "sanitize-address" ],
+      "cacheVariables": { "LANGULUS_OPTION_IPO": "OFF" }
     },
 
     {

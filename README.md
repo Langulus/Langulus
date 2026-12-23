@@ -1,22 +1,22 @@
 # Langulus
 
-Langulus is a C++23 framework and SDK for building reflection-driven,
+Langulus is a C++26 framework and SDK for building reflection-driven,
 cross-platform applications. It provides the core framework, reusable
 components, testing support, and optional modules for graphics, I/O,
 networking, physics, assets, and more.
 
 ## Requirements
 
-- C++23 support
+- A compiler with C++26 mode
 - CMake 3.30 or newer
 - Git, with submodule support
-- Clang 21 or newer, **or** GCC 15 or newer
-- On Windows: Visual Studio 2022 with LLVM/Clang-cl
+- Clang 21, or GCC 15+
+- On Windows: Visual Studio 2022+ with ClangCL 21 (Clang 22 has regressions and should be avoided for now)
 - On Linux: the C/C++ development toolchain and platform development packages
 
 Langulus is tested primarily with Clang 21 and GCC 15. GCC 14 and older
-versions are not supported for building the current codebase. MSVC v143/v145
-toolsets are no longer supported by the project because of C++23 compiler bugs - use Clang-cl instead.
+versions are not supported for building the current codebase. Native MSVC
+(v143/v145) is not supported; use ClangCL on Windows.
 
 CI also tests ARM, x86, x64, SSE2 through AVX2, and Emscripten builds. AVX-512 is
 also supported, through the use of [SIMDe](https://github.com/simd-everywhere/simde).
@@ -55,7 +55,7 @@ ctest --test-dir out/build/windows-clang-cl-x64-release-safe-AVX2 --output-on-fa
 
 Preset files in `cmake/` can be edited or extended for a custom compiler,
 architecture, build type, or feature set. Keep each preset within the supported
-requirements: C++23, CMake 3.30 or newer, and Clang 21 or GCC 15 or newer.
+requirements: C++26 mode, CMake 3.30 or newer, and Clang 21 or GCC 15 or newer.
 
 Build products are placed in the preset's `out/build/<preset-name>` directory,
 typically under `bin` and `lib`.
@@ -68,12 +68,13 @@ Important top-level options:
 - `LANGULUS_OPTION_IPO` - enable IPO for Langulus libraries and their static
   dependencies in Release and RelWithDebInfo builds. Disabled by default;
   enabled by release presets except sanitizer presets.
-- `LANGULUS_OPTION_SHARED_LIBRARIES` - also build self-contained shared
-  libraries in addition to the static targets. Enabled by default. Static
-  targets have a `Static` suffix, for example `LangulusLoggerStatic`.
-  Avoid loading related shared bundles together: each contains its own
-  copies of its dependencies. Core and CT remain header-only; the testing
-  utility remains static because it supplies the executable entry point.
+- `LANGULUS_OPTION_SHARED_LIBRARIES` - build shared libraries in addition
+  to the static targets. Enabled by default. Shared libraries bundle their
+  declared Langulus component archives; other dependencies may remain external.
+  Avoid loading shared bundles that embed the same component. Static targets
+  are available with a `Static` suffix, for example `LangulusLoggerStatic`.
+  Core and CT remain header-only; the testing utility remains static because
+  it supplies the executable entry point.
 - `LANGULUS_TOASTER_MODE` - exclude modules that require large graphics and
   desktop dependencies. Enabled by default.
   Disabling this requires X11 development packages on Linux and the Vulkan SDK
@@ -103,7 +104,7 @@ include(FetchContent)
 FetchContent_Declare(
     Langulus
     GIT_REPOSITORY https://github.com/Langulus/Langulus.git
-    GIT_TAG        wip
+    GIT_TAG        main
 )
 FetchContent_MakeAvailable(Langulus)
 
